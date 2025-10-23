@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-
-:root{
+:root {
   --bg-1: #0f1115;
   --bg-2: #13161a;
   --widget: #1b1d24;
@@ -10,68 +9,97 @@
   --text: #d3d8dd;
 }
 
-html,body,#root {
+/* Base styles */
+html, body, #root {
   height: 100%;
-  background: linear-gradient(180deg, var(--bg-1), #0b0c0e);
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-family: "Inter", uia-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
   color: var(--text);
+  background: radial-gradient(circle at top left, #14161a, #0c0e11 70%);
 }
 
+/* Responsive font scaling */
+@media (max-width: 640px) {
+  html { font-size: 14px; }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  html { font-size: 15px; }
+}
+
+@media (min-width: 1025px) {
+  html { font-size: 16px; }
+}
+
+/* Card / glass styles */
 .card-glass {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
   -webkit-backdrop-filter: blur(8px) saturate(120%);
   backdrop-filter: blur(8px) saturate(120%);
   border: 1px solid rgba(255,255,255,0.03);
   box-shadow: 0 18px 40px rgba(2,6,12,0.7);
+  padding: 1rem; /* default mobile padding */
 }
 
+@media (min-width: 640px) { .card-glass { padding: 1.5rem; } }
+@media (min-width: 1024px) { .card-glass { padding: 2rem; } }
+
+/* Inner pill / badges */
 .inner-pill {
   background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(255,255,255,0.02));
   border: 1px solid rgba(255,255,255,0.02);
   box-shadow: 0 6px 18px rgba(2,6,12,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
 }
 
+/* Neumorphic buttons */
 .neu-btn {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
   border: 1px solid rgba(255,255,255,0.03);
   box-shadow: 8px 12px 28px rgba(3,6,12,0.6), inset 0 3px 8px rgba(255,255,255,0.02);
+  transition: all 0.2s ease-in-out;
 }
 
-
+/* Thin divider */
 .thin-divider {
   height: 8px;
   background: linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
   border-radius: 999px;
   box-shadow: inset 0 -3px 8px rgba(0,0,0,0.6);
+  margin: 1rem 0;
 }
 
+/* Scrollbar hide + smooth touch scroll */
 .scrollbar-hide::-webkit-scrollbar { display: none; }
-.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 
-
+/* Muted text */
 .muted { color: var(--muted); }
 
-
-body {
-  background: radial-gradient(circle at top left, #14161a, #0c0e11 70%);
+/* Responsive buttons and pills */
+@media (max-width: 640px) {
+  .inner-pill, .neu-btn { width: 100%; text-align: center; }
 }
 
-
+/* General font smoothing */
 * {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-}
+/* Scrollbar styling for desktop */
+::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-thumb {
   background: rgba(100, 100, 100, 0.4);
   border-radius: 10px;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Optional responsive tweaks for images */
+img { max-width: 100%; height: auto; display: block; object-fit: cover; }
+
+/* Body fallback gradient */
+body {
+  background: linear-gradient(180deg, var(--bg-1), #0b0c0e);
 }
